@@ -22,7 +22,7 @@ RUN npm run fetch-vendors && npm run build
 # The compiler toolchain and headers are only needed while building mysqlclient
 # and uWSGI, so build wheels here and keep build-essential out of the runtime.
 # ---------------------------------------------------------------------------
-FROM python:3.9-slim-trixie AS pybuilder
+FROM python:3.12-slim-trixie AS pybuilder
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential pkg-config default-libmysqlclient-dev && \
     rm -rf /var/lib/apt/lists/*
@@ -34,7 +34,7 @@ RUN PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 \
 # ---------------------------------------------------------------------------
 # Runtime
 # ---------------------------------------------------------------------------
-FROM python:3.9-slim-trixie
+FROM python:3.12-slim-trixie
 
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
